@@ -9,13 +9,17 @@ class SkillInstaller < Formula
   depends_on "python3"
 
   def install
-    venv = virtualenv_create(libexec, "python3")
-    venv.pip_install buildpath
-    bin.install_symlink libexec/"bin/skill-install"
+    libexec.install "skill_installer.py"
+    (bin/"skill-install").write <<~EOS
+      #!/usr/bin/env bash
+      export SKILL_INSTALLER_VERSION="#{version}"
+      exec python3 "#{libexec}/skill_installer.py" "$@"
+    EOS
+    chmod "+x", bin/"skill-install"
   end
 
   test do
-    system "#{bin}/skill-install", "--version"
+    assert_match version.to_s, shell_output("#{bin}/skill-install --version")
   end
 end
 
