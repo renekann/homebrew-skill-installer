@@ -1,9 +1,9 @@
 class SkillInstaller < Formula
   desc "Install Claude Code skills from GitHub"
   homepage "https://github.com/renekann/skill-installer"
-  url "https://github.com/renekann/skill-installer/archive/refs/tags/v0.1.4.tar.gz"
-  sha256 "e1668fcf4f1a57d1b2e3c18e8350b812156dccca19c8008e8ed9a14a18265f45"
-  version "0.1.4"
+  url "https://github.com/renekann/skill-installer/archive/refs/tags/v0.1.5.tar.gz"
+  sha256 "540e8447f9ad7e7fc84fc2da9a27c669739411f1e7f1f49aa7c66e6fe9fb0d4a"
+  version "0.1.5"
   license "MIT"
 
   depends_on "python3"
